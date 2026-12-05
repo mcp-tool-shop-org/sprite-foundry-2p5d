@@ -1,0 +1,78 @@
+{
+  "authored": [
+    ".github/"
+  ],
+  "breaks": [],
+  "changes": {
+    "first": true
+  },
+  "changesTogether": [],
+  "changesTogetherNote": [
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+  ],
+  "changesTogetherWithTests": 0,
+  "commit": "179528df0ec71c13f12f138dab8bbdd1206fe96c",
+  "defaultBranch": "main",
+  "derived": "2 parts, mostly Python (4 files). Work enters through 1 door, and none of them runs a file this map can see.",
+  "doors": [
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/atlas.yml",
+      "id": ".github/workflows/atlas.yml",
+      "landings": [],
+      "name": "Atlas",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "on a pull request to main except when only **/*.md changes",
+        "on a push to main except when only **/*.md changes",
+        "or by hand"
+      ]
+    }
+  ],
+  "duplicates": [],
+  "duplicatesLead": null,
+  "duplicatesNote": [],
+  "edges": [],
+  "engine": "1.28.0",
+  "generated": [],
+  "generatedAt": "2026-12-05T18:36:55.348Z",
+  "limits": [
+    "1 write and 1 read use paths built at run time and are not named here.",
+    "10 writes and 1 read go to a path their caller passes, not to this repository.",
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions."
+  ],
+  "mainDoor": null,
+  "partLabels": {
+    ".github": ".github",
+    "root": "the repository root"
+  },
+  "parts": 2,
+  "readers": [],
+  "repo": "mcp-tool-shop-org/sprite-foundry-2p5d",
+  "sequences": [],
+  "startDoor": null,
+  "startHere": [],
+  "summary": null,
+  "summaryFrom": null,
+  "testFiles": 0,
+  "testedBy": {
+    "root": 0
+  },
+  "unnamedWrites": 1,
+  "unread": [],
+  "unreadFiles": 0,
+  "unreadNote": [],
+  "untested": [],
+  "untestedNote": [
+    "No test files were found by name."
+  ],
+  "written": 0
+}
