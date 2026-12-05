@@ -1,0 +1,294 @@
+{
+  "boundaries": [
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "010dd12e5530ddffdbd8c129a75af236dc1fa0ab97991078414b8ac90b0ecb9d",
+          "path": ".github/workflows/atlas.yml"
+        }
+      ],
+      "globs": [
+        ".github/**"
+      ],
+      "importConfidence": "full",
+      "name": ".github",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 1,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 1,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "7c61a2f0cbaa2eccc9b6d4584933de506e4269a3e51b5e0c77a4596546dd94e5",
+          "path": ".gitignore"
+        },
+        {
+          "hash": "417b780114c58860c990cb93ff0f3ccb994648fe107bb943364a72e0447cf420",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "eb4d87e8ad095f9c0cfc1c8bd13910b695bd39bd5e5972064f8b5027df6a3bdc",
+          "path": "LICENSE"
+        },
+        {
+          "hash": "94e67e4a2a5d68c7a52e4d87831fcc090ecf38668ee570dad17e9f89569f7578",
+          "path": "README.md"
+        },
+        {
+          "hash": "f1267862f53894f3e8b5aadc0413409c65a22d53dd1ac5c06d0270ff3dc8ba55",
+          "path": "SECURITY.md"
+        },
+        {
+          "exports": [
+            "alpha_of",
+            "ao_from_depth",
+            "load_models",
+            "main",
+            "process_and_assemble",
+            "relight_qa"
+          ],
+          "failurePaths": [
+            {
+              "in": "load_models",
+              "kind": "except",
+              "line": 43
+            }
+          ],
+          "hash": "1689b773ed442c3b5b0c289dd74f56efb75bdb26290d950e5b6bf9c081a13200",
+          "importsFiles": [
+            "config.py"
+          ],
+          "path": "build2p5d.py"
+        },
+        {
+          "hash": "c1f82676ad02458d4888b8544fa0a23279dc38876979aa1b1af22b1114cbb39f",
+          "path": "config.py"
+        },
+        {
+          "exports": [
+            "build_graph",
+            "main",
+            "synthesize",
+            "view_prompt"
+          ],
+          "failurePaths": [
+            {
+              "in": "_free",
+              "kind": "except",
+              "line": 67
+            },
+            {
+              "in": "_submit",
+              "kind": "raise",
+              "line": 80
+            },
+            {
+              "in": "_submit",
+              "kind": "raise",
+              "line": 89
+            }
+          ],
+          "hash": "ed76417fc98b169f394988ced5ed9128f2f2c98fbfc3bcee8ff90b18c896cd40",
+          "importsFiles": [
+            "config.py"
+          ],
+          "path": "nvs.py"
+        },
+        {
+          "exports": [
+            "main",
+            "nvs_one",
+            "run_roster"
+          ],
+          "failurePaths": [
+            {
+              "in": "_free",
+              "kind": "except",
+              "line": 28
+            },
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 122
+            }
+          ],
+          "hash": "a6a89a073e15f2ddfcb3bf27e7d71263bc9f854a7c791d78dd1f0d9b646246f9",
+          "importOrder": [
+            "config.py",
+            "build2p5d.py"
+          ],
+          "importsFiles": [
+            "build2p5d.py",
+            "config.py"
+          ],
+          "path": "pipeline.py"
+        },
+        {
+          "hash": "e5ca9912f276eab827836a0f9212399dacefd42af6cbd3fb5ad991c484ef0163",
+          "path": "requirements.txt"
+        },
+        {
+          "hash": "67d217cc8939ac7eae796a0b50342f74b9ea758fdf210932507888ee23e9bbca",
+          "path": "roster_townsfolk.json"
+        }
+      ],
+      "globs": [
+        "*"
+      ],
+      "importConfidence": "full",
+      "name": "root",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 1,
+          "where": [
+            "caller"
+          ],
+          "writes": 10
+        }
+      ],
+      "outsideReads": 1,
+      "outsideWrites": 10,
+      "role": "code",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    }
+  ],
+  "doors": [
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "atlas",
+          "programs": [
+            "npx"
+          ],
+          "step": "Atlas check"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/atlas.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "atlas",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "1",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "Atlas",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    }
+  ],
+  "edges": [],
+  "engine": "1.28.0",
+  "generatedFrom": {
+    "commit": "179528df0ec71c13f12f138dab8bbdd1206fe96c",
+    "tracked": 12
+  },
+  "landings": [
+    {
+      "readers": [
+        {
+          "by": "pipeline.py",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "nvs.py",
+      "writers": []
+    }
+  ],
+  "overlaps": [],
+  "packageFacts": 1,
+  "submodules": [],
+  "symlinks": [],
+  "testFiles": 0,
+  "unassigned": []
+}
