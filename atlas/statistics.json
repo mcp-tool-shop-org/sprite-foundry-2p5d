@@ -94,13 +94,13 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 2,
+        "lines": 2,
         "path": ".github/CODEOWNERS"
       },
       {
-        "commits": 1,
-        "lines": 43,
+        "commits": 2,
+        "lines": 49,
         "path": ".github/dependabot.yml"
       },
       {
@@ -139,8 +139,8 @@
         "path": "LICENSE"
       },
       {
-        "commits": 1,
-        "lines": 59,
+        "commits": 2,
+        "lines": 61,
         "path": "README.md"
       },
       {
@@ -149,8 +149,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 2,
-        "lines": 116,
+        "commits": 3,
+        "lines": 137,
         "path": "atlas/README.md"
       },
       {
@@ -159,18 +159,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 2,
-        "lines": 347,
+        "commits": 3,
+        "lines": 463,
         "path": "atlas/page.json"
       },
       {
-        "commits": 2,
-        "lines": 265,
+        "commits": 3,
+        "lines": 542,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 2,
-        "lines": 1161,
+        "commits": 3,
+        "lines": 1173,
         "path": "atlas/structure.json"
       },
       {
@@ -424,9 +424,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T18:17:30.673Z",
+  "generatedAt": "2026-12-07T20:32:44.023Z",
   "generatedFrom": {
-    "commit": "199e49c59eb275d886ad26d3a661108369dd6566"
+    "commit": "b589e02fde69472f1d3f3bc234a79231e8c91013"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -438,7 +438,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 16,
+    "appliedChangesetLimit": 16.25,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -447,16 +447,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T12:59:06-05:00",
-    "inScopeFiles": 64,
+    "headDate": "2026-12-07T13:41:27-05:00",
+    "inScopeFiles": 65,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 5,
+    "qualifyingCommits": 6,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T17:59:06.000Z",
+    "since": "2026-06-10T18:41:27.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

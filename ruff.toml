@@ -1,0 +1,13 @@
+target-version = "py312"
+
+[lint]
+# Enforce real error, bugbear, pyupgrade, and warning rule families.
+# Compact-script formatting rules (line length, semicolon statements,
+# single-line imports, short loop vars) are excluded so CI stays focused
+# on genuine defects and warnings.
+select = ["E", "F", "W", "B", "UP", "C4", "PIE", "RUF", "YTT", "T10", "ISC"]
+ignore = ["E401", "E501", "E702", "E741"]
+
+[lint.per-file-ignores]
+# Module imports follow sys.path.insert so tests run without an editable install.
+"tests/test_pipeline_unit.py" = ["E402"]

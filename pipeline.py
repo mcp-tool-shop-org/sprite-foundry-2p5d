@@ -90,8 +90,8 @@ def _build_with_models(build2p5d, models, views_dir, slug, out):
     files = {}
     for d, L in per.items():
         af = build2p5d._frame((L["mask"] * 255).astype(np.uint8), bbox, TILE, Image.LANCZOS, "L")
-        def rgba(arr, rs=Image.LANCZOS):
-            rgb = build2p5d._frame(arr, bbox, TILE, rs, "RGB"); return Image.merge("RGBA", [*rgb.split(), af])
+        def rgba(arr, rs=Image.LANCZOS, alpha=af):
+            rgb = build2p5d._frame(arr, bbox, TILE, rs, "RGB"); return Image.merge("RGBA", [*rgb.split(), alpha])
         rgba(L["albedo"]).save(asset / "albedo" / f"{d}.png")
         rgba(L["nrm"], Image.BOX).save(asset / "normal" / f"{d}.png")
         rgba(np.dstack([L["ao"], L["rough"], np.zeros_like(L["ao"])]), Image.BOX).save(asset / "mask" / f"{d}.png")

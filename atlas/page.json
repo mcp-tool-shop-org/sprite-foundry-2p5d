@@ -29,40 +29,66 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 2,
+      "changed": 7,
       "moved": 0,
-      "parts": 2,
-      "removed": 1,
+      "parts": 3,
+      "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also checks build2p5d.py, config.py, fuzz/ and 2 more.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "build2p5d.py",
+          "config.py",
+          "fuzz/",
+          "nvs.py",
+          "pipeline.py"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "tests/test_pipeline_unit.py is now read by ruff.toml.",
+        "subjects": [
+          "tests/test_pipeline_unit.py",
+          "ruff.toml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-07; 1 file removed and 2 changed content.",
+        "sentence": "1 file added and 7 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9ed9e0514560ba945fff9a709ee53ec98a35cbd6",
-      "generatedAt": "2026-12-07T17:55:08.878Z"
+      "commit": "199e49c59eb275d886ad26d3a661108369dd6566",
+      "generatedAt": "2026-12-07T18:17:30.673Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "199e49c59eb275d886ad26d3a661108369dd6566",
+  "commit": "b589e02fde69472f1d3f3bc234a79231e8c91013",
   "defaultBranch": "main",
   "derived": "5 parts, mostly Python (11 files). Work enters through 4 doors; the busiest is CI, which reaches 3 parts.",
   "doors": [
     {
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
+      "checks": [
+        "build2p5d.py",
+        "config.py",
+        "fuzz/",
+        "nvs.py",
+        "pipeline.py"
+      ],
+      "checksCount": 5,
+      "checksMore": 2,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -70,19 +96,19 @@
       "pushes": false,
       "reach": [
         {
-          "boundary": "tests",
-          "depth": 0,
-          "files": 2
-        },
-        {
           "boundary": "fuzz",
-          "depth": 1,
+          "depth": 0,
           "files": 5
         },
         {
           "boundary": "root",
-          "depth": 1,
+          "depth": 0,
           "files": 4
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 2
         }
       ],
       "runs": [
@@ -174,7 +200,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-07T18:17:30.673Z",
+  "generatedAt": "2026-12-07T20:32:44.023Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
     "10 writes and 1 read go to a path their caller passes, not to this repository.",

@@ -128,9 +128,9 @@ def process_and_assemble(views_dir: Path, slug: str, out: Path):
     for d, L in per.items():
         a8 = (L["mask"] * 255).astype(np.uint8)
         af = _frame(a8, bbox, TILE, Image.LANCZOS, "L")
-        def rgba(arr, resample=Image.LANCZOS):
+        def rgba(arr, resample=Image.LANCZOS, alpha=af):
             rgb = _frame(arr, bbox, TILE, resample, "RGB")
-            return Image.merge("RGBA", [*rgb.split(), af])
+            return Image.merge("RGBA", [*rgb.split(), alpha])
         rgba(L["albedo"]).save(asset / "albedo" / f"{d}.png")
         rgba(L["nrm"], Image.BOX).save(asset / "normal" / f"{d}.png")
         maskrgb = np.dstack([L["ao"], L["rough"], np.zeros_like(L["ao"])])
