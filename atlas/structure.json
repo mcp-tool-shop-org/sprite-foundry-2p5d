@@ -9,8 +9,28 @@
       "externals": 0,
       "files": [
         {
-          "hash": "010dd12e5530ddffdbd8c129a75af236dc1fa0ab97991078414b8ac90b0ecb9d",
+          "hash": "d65efc4949a7a49bd537641c6ed86d4240b50f38a622a45128c5afe36d7eab9b",
+          "path": ".github/CODEOWNERS"
+        },
+        {
+          "hash": "acc31ea16387c278a4665092d36c5a8a4fe9251064476f5d6888a96f6813db4d",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "74cb06cf949cc48f9a3cee5610e570c5cc241990ee610e29016f758519352873",
           "path": ".github/workflows/atlas.yml"
+        },
+        {
+          "hash": "418b390774c2e0ce3281df9a09952fe79c656cd8830fbdde4079d9a9ab53f180",
+          "path": ".github/workflows/ci.yml"
+        },
+        {
+          "hash": "d05bbb574b27d4aa59395321db57a55c5dfaa985a00e5acb1e672d6d09f75965",
+          "path": ".github/workflows/fuzz.yml"
+        },
+        {
+          "hash": "6bd007ae4c827c9e3241c2765d14b3b0e4beb526047d6ee717c076de55e9c8a5",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -18,6 +38,306 @@
       ],
       "importConfidence": "full",
       "name": ".github",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "7c566c38b1568ab1ac6482d8860cbd9398a23f1be7b03a538397fbbfcf670ee4",
+          "path": "fuzz/corpus/.gitattributes"
+        },
+        {
+          "hash": "ccdc68ce41c629fd79000531ad7ff60d1ea0b8269b5e379f241e556fadb51cba",
+          "path": "fuzz/corpus/config_roster/config_override_unicode.seed"
+        },
+        {
+          "hash": "ef9af6cd934f274e0fc6b88df4410ab34ec89ab624262ec54c80fdee624a266b",
+          "path": "fuzz/corpus/config_roster/config_override_unset.seed"
+        },
+        {
+          "hash": "cc32898c52bc6a48bfce5bc89e2f58a972e5bbdfc19b09247c538d066ea9ae77",
+          "path": "fuzz/corpus/config_roster/config_override_urls.seed"
+        },
+        {
+          "hash": "93924892a3552853bba4f235d7177167d4c49cbb88a79178d93af2e3ce9e6482",
+          "path": "fuzz/corpus/config_roster/roster_deep_json.seed"
+        },
+        {
+          "hash": "1ccbc3f74c368fdb02af19d67d17c4dcc010321cd0262354b4d3e305a2cd4ac2",
+          "path": "fuzz/corpus/config_roster/roster_malformed_json.seed"
+        },
+        {
+          "hash": "faee935763044f124d7526755a5058a33f9402a595994d59eddd4be8546ff201",
+          "path": "fuzz/corpus/config_roster/roster_resume_empty.seed"
+        },
+        {
+          "hash": "3dfa131f2fc886ba70f16dcc8ec2d9c4e3357e1b05118600af21287471132cf2",
+          "path": "fuzz/corpus/config_roster/roster_resume_multi.seed"
+        },
+        {
+          "hash": "fc225ce809168f7fbb282f50e2999c0886d7837637e191d8dd32d06dcfcc5c0e",
+          "path": "fuzz/corpus/config_roster/roster_valid_json.seed"
+        },
+        {
+          "hash": "b973f448c10f15382fc83642f7f002e4a4df38179028a9c984ec27d0090704a1",
+          "path": "fuzz/corpus/framing/dense_random_bytes.seed"
+        },
+        {
+          "hash": "db693a88dc099fce4de7b32ef3498d9140e6c9657ba7da2c620bae90a80f7352",
+          "path": "fuzz/corpus/framing/empty_masks.seed"
+        },
+        {
+          "hash": "95f986a05c20ff8bc952f1eb2ef2658b5d097d2508de988b4aa6491db2da2ee0",
+          "path": "fuzz/corpus/framing/multi_view_disjoint.seed"
+        },
+        {
+          "hash": "6b2afae898bb8037a207db082d83f3fc0d2ff25c470997dc91d62b4caf421456",
+          "path": "fuzz/corpus/framing/single_pixel_corner.seed"
+        },
+        {
+          "hash": "2cae063e5937e8cda0ba3833713f99d52bcfd851a3fb5ba2c1ca075b45b371c5",
+          "path": "fuzz/corpus/framing/tall_rect_foot_anchor.seed"
+        },
+        {
+          "hash": "4ccdd2f3c6a18f8ff1664e0181dca703a84154b2455460f4860cc8b31cd7d547",
+          "path": "fuzz/corpus/framing/threshold_boundary_half.seed"
+        },
+        {
+          "hash": "4fc4ffd7790a1e97ce24fcf0b72a3a549f7c201f22c5027d030a19f0956041fb",
+          "path": "fuzz/corpus/framing/wide_rect_foot_anchor.seed"
+        },
+        {
+          "hash": "a5915a9ab8513b699f26b90f478863bd86ab446f4267f3fa31e2aeba483e8116",
+          "path": "fuzz/corpus/layers/alpha_noisy_rgb.seed"
+        },
+        {
+          "hash": "7d8a61a030776614b5cc83e329ef08a426c1c4d4f3da0fd522e2fd535df86dcb",
+          "path": "fuzz/corpus/layers/alpha_pale_grey_bg.seed"
+        },
+        {
+          "hash": "8783c4166953a65182b880f1358a2345fe497d3d07657597e0e285187baf376b",
+          "path": "fuzz/corpus/layers/alpha_solid_black_fg.seed"
+        },
+        {
+          "hash": "b03c0df0b07871b7f1d605b21d72069ad1842b6d8884229c024d7f36d46308fd",
+          "path": "fuzz/corpus/layers/alpha_tiny_1x1.seed"
+        },
+        {
+          "hash": "dda260567700ef8b358aa5bcf5f82f5a49819560a4a187e7f9eb442ec2997e5e",
+          "path": "fuzz/corpus/layers/ao_flat_depth.seed"
+        },
+        {
+          "hash": "0304bf5c0fc3f29eab8237e552920be6f575ca9222478b52e559fbca0ef8feed",
+          "path": "fuzz/corpus/layers/ao_noisy_depth.seed"
+        },
+        {
+          "hash": "3cb4b4d2f9ded2497aaaf428a0e1da9e8db655f35bbc6e61893c809c3d461d64",
+          "path": "fuzz/corpus/layers/ao_ramp_half_mask.seed"
+        },
+        {
+          "hash": "7336fc3e4a4b8785a51ae108578c43642deb03fbf4f8adf3f8775bd453fe1391",
+          "path": "fuzz/corpus/layers/relight_all_eight_dirs.seed"
+        },
+        {
+          "hash": "b0f66adc83641586656866813fd9dd0b8ebb63796075661ba45d1aa8089e1d44",
+          "path": "fuzz/corpus/layers/relight_single_dir_zero_normal.seed"
+        },
+        {
+          "hash": "a0339f0af3289fe19663517548231a76b5f5410e7b0bfb0a339c38b42c66e207",
+          "path": "fuzz/corpus/nvs/back_braces.seed"
+        },
+        {
+          "hash": "0dcd292203282439082904d175c6fc726cd9f86b1e669d802257626795bccf61",
+          "path": "fuzz/corpus/nvs/back_left_unicode.seed"
+        },
+        {
+          "hash": "9679508f8b0c76a46646b5330c5f62cf05f668ee9282af2ff519852db03fb75b",
+          "path": "fuzz/corpus/nvs/control_chars.seed"
+        },
+        {
+          "hash": "0a25d19d777d30675a8253b18c0b02fda049759755d6a4a659395a04b3ee34d5",
+          "path": "fuzz/corpus/nvs/custom_bad_view.seed"
+        },
+        {
+          "hash": "ae0e47f7465639bf19074280ae0f46e8c9a505ce329e151b278394dccd50abfc",
+          "path": "fuzz/corpus/nvs/empty_subject_max_seed.seed"
+        },
+        {
+          "hash": "d84964c769726877d0e918faeb1408fd2628f072b6015173f2d0d96f273c6e8e",
+          "path": "fuzz/corpus/nvs/front_right_noble.seed"
+        },
+        {
+          "hash": "b02f442eac24a0ef0eaf09ae35804e7152e8eea90ec879a12cdacb25e0bf0810",
+          "path": "fuzz/corpus/nvs/invalid_front_view.seed"
+        },
+        {
+          "exports": [
+            "instrument",
+            "main",
+            "patched_environ",
+            "scratch_dir"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 40
+            }
+          ],
+          "hash": "5c0b3b9680ab40f173b5fe66134ac917ab8b3e5af2431ff5bfb1a7330f7902ce",
+          "path": "fuzz/fuzz_common.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_config_roster"
+          ],
+          "failurePaths": [
+            {
+              "in": "_check_roster_json_and_resume",
+              "kind": "except",
+              "line": 96
+            }
+          ],
+          "hash": "13757fcaa9f1452ee343ce143899ff82dce4c431d625929ee0427d265837b974",
+          "importOrder": [
+            "fuzz/fuzz_common.py",
+            "config.py",
+            "pipeline.py"
+          ],
+          "importsFiles": [
+            "config.py",
+            "fuzz/fuzz_common.py",
+            "pipeline.py"
+          ],
+          "path": "fuzz/fuzz_config_roster.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_framing"
+          ],
+          "hash": "b2789c033fbda70f15a4e1e984838abf0c15c43b025095353d624870c64ed8ee",
+          "importOrder": [
+            "fuzz/fuzz_common.py",
+            "build2p5d.py"
+          ],
+          "importsFiles": [
+            "build2p5d.py",
+            "fuzz/fuzz_common.py"
+          ],
+          "path": "fuzz/fuzz_framing.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_layers"
+          ],
+          "hash": "a92fff5a1e39452e5f48d60a44b53e3b5779d1d375fec34b1ae71f6cc29f516e",
+          "importOrder": [
+            "fuzz/fuzz_common.py",
+            "build2p5d.py",
+            "config.py"
+          ],
+          "importsFiles": [
+            "build2p5d.py",
+            "config.py",
+            "fuzz/fuzz_common.py"
+          ],
+          "path": "fuzz/fuzz_layers.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "check_nvs"
+          ],
+          "failurePaths": [
+            {
+              "in": "check_nvs",
+              "kind": "except",
+              "line": 82
+            },
+            {
+              "in": "check_nvs",
+              "kind": "raise",
+              "line": 85
+            }
+          ],
+          "hash": "8f89b5d7d5fd990dc74620b37732754696ea465329b617e7a95c4b56a39229a7",
+          "importOrder": [
+            "fuzz/fuzz_common.py",
+            "config.py",
+            "nvs.py"
+          ],
+          "importsFiles": [
+            "config.py",
+            "fuzz/fuzz_common.py",
+            "nvs.py"
+          ],
+          "path": "fuzz/fuzz_nvs.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 0,
+          "where": [
+            "temp"
+          ],
+          "writes": 5
+        }
+      ],
+      "outsideWrites": 5,
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "6ab37eafc2a6504805c95608fdbfedba3ca33ca9e7c18c179364d49b76e76e49",
+          "path": "requirements/ci.in"
+        },
+        {
+          "hash": "e09716f8f9aa26e1a2601539fbe65fceccd58bdde576bbc708609186dc8b547a",
+          "path": "requirements/ci.txt"
+        },
+        {
+          "hash": "7c7d39707f2b22daa95c060e3360b7a262237acde16d22b3ee358b456ecdcaf0",
+          "path": "requirements/fuzz.in"
+        },
+        {
+          "hash": "2e2d2d181e14f5c80531ab5c28d7413d5e513c5c065dfa004d5be8ec8f610eaa",
+          "path": "requirements/fuzz.txt"
+        }
+      ],
+      "globs": [
+        "requirements/**"
+      ],
+      "importConfidence": "full",
+      "name": "requirements",
       "origin": "authored",
       "role": "config",
       "testedBy": 0,
@@ -36,7 +356,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "417b780114c58860c990cb93ff0f3ccb994648fe107bb943364a72e0447cf420",
+          "hash": "bc60bc9e81a79ccd973a272ab7640e4aab1ea2fec815c2d3379e6d9731121f74",
           "path": "CHANGELOG.md"
         },
         {
@@ -137,7 +457,7 @@
           "path": "pipeline.py"
         },
         {
-          "hash": "e5ca9912f276eab827836a0f9212399dacefd42af6cbd3fb5ad991c484ef0163",
+          "hash": "d56db90735135138c97116ee06c891aabbb035b4448dfe23988ac60fdbc41551",
           "path": "requirements.txt"
         },
         {
@@ -163,6 +483,70 @@
       "outsideReads": 1,
       "outsideWrites": 10,
       "role": "code",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 2,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "corpus_and_random",
+            "corpus_files",
+            "first_failure",
+            "load",
+            "random_inputs"
+          ],
+          "hash": "fb9a9884e1184531f32fa5dd616f67b2387414213db6352245141a474d645c94",
+          "importOrder": [
+            "fuzz/fuzz_config_roster.py",
+            "fuzz/fuzz_framing.py",
+            "fuzz/fuzz_layers.py",
+            "fuzz/fuzz_nvs.py",
+            "fuzz/fuzz_common.py"
+          ],
+          "importsFiles": [
+            "fuzz/fuzz_common.py",
+            "fuzz/fuzz_config_roster.py",
+            "fuzz/fuzz_framing.py",
+            "fuzz/fuzz_layers.py",
+            "fuzz/fuzz_nvs.py"
+          ],
+          "path": "tests/test_fuzz_harnesses.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "hash": "fa4c31b8b4802dbf63c35a8d80b0bd6a56c5773279a4689d6a1c056fcf34e87a",
+          "importsFiles": [
+            "build2p5d.py",
+            "config.py",
+            "nvs.py",
+            "pipeline.py"
+          ],
+          "path": "tests/test_pipeline_unit.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        }
+      ],
+      "globs": [
+        "tests/**"
+      ],
+      "importConfidence": "full",
+      "name": "tests",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
       "testedBy": 0,
       "unresolvedSites": 0
     }
@@ -264,24 +648,471 @@
         "actions/setup-node"
       ],
       "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "pip"
+          ],
+          "step": "Install CPU test dependencies (hash-pinned)"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "pytest"
+          ],
+          "step": "Run CPU unit and fuzz-corpus tests"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/ci.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "test",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "3.12",
+                  "range": ">=3.12.0 <3.13.0-0"
+                }
+              ],
+              "step": "Set up Python 3.12",
+              "uses": "actions/setup-python",
+              "version": "3.12"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [
+        {
+          "job": "test",
+          "path": "requirements/ci.txt"
+        }
+      ],
+      "name": "CI",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 2
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 1,
+          "enters": {
+            "file": "fuzz/fuzz_config_roster.py",
+            "from": "tests/test_fuzz_harnesses.py"
+          },
+          "files": 5
+        },
+        {
+          "boundary": "root",
+          "depth": 1,
+          "enters": {
+            "file": "build2p5d.py",
+            "from": "tests/test_pipeline_unit.py"
+          },
+          "files": 4
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "directory": true,
+          "job": "test",
+          "matched": true,
+          "path": "tests/",
+          "runKind": "executes",
+          "via": "pytest"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "files": 2,
+          "job": "test",
+          "runner": "pytest",
+          "step": "Run CPU unit and fuzz-corpus tests"
+        }
+      ],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push",
+          "paths-ignore": [
+            "**/*.md"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-python"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "fuzz",
+          "programs": [
+            "pip"
+          ],
+          "step": "Install fuzzing dependencies (hash-pinned)"
+        },
+        {
+          "dir": "",
+          "job": "fuzz",
+          "programs": [
+            "1",
+            "echo",
+            "mkdir",
+            "python",
+            "sed",
+            "tail",
+            "tee"
+          ],
+          "step": "Fuzz each harness"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/fuzz.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "fuzz",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "3.12",
+                  "range": ">=3.12.0 <3.13.0-0"
+                }
+              ],
+              "step": "Set up Python 3.12",
+              "uses": "actions/setup-python",
+              "version": "3.12"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [
+        {
+          "job": "fuzz",
+          "path": "requirements/fuzz.txt"
+        }
+      ],
+      "name": "Fuzz",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-python",
+        "actions/upload-artifact"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "53 6 * * 0",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     }
   ],
-  "edges": [],
+  "edges": [
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "root"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "fuzz"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "root"
+    }
+  ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "179528df0ec71c13f12f138dab8bbdd1206fe96c",
-    "tracked": 12
+    "commit": "9ed9e0514560ba945fff9a709ee53ec98a35cbd6",
+    "tracked": 60
   },
   "landings": [
+    {
+      "readers": [
+        {
+          "by": "tests/test_fuzz_harnesses.py",
+          "call": "glob",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".github/workflows",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_fuzz_harnesses.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".github/workflows/*.yml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_fuzz_harnesses.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".github/workflows/fuzz.yml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_pipeline_unit.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "build2p5d.py",
+      "writers": []
+    },
     {
       "readers": [
         {
           "by": "pipeline.py",
           "call": "literal",
           "confidence": "ast"
+        },
+        {
+          "by": "tests/test_pipeline_unit.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "nvs.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_pipeline_unit.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "pipeline.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        },
+        {
+          "by": "tests/test_fuzz_harnesses.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "requirements/ci.txt",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/fuzz.yml",
+          "confidence": "config"
+        },
+        {
+          "by": "tests/test_fuzz_harnesses.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "requirements/fuzz.txt",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_pipeline_unit.py",
+          "call": "read_text",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "roster_townsfolk.json",
       "writers": []
     }
   ],
@@ -289,6 +1120,6 @@
   "packageFacts": 1,
   "submodules": [],
   "symlinks": [],
-  "testFiles": 0,
+  "testFiles": 2,
   "unassigned": []
 }

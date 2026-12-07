@@ -1,0 +1,10 @@
+# Direct dependencies for CPU-only unit tests and fuzz-corpus verification
+# (see .github/workflows/ci.yml). Heavy GPU/ML weights (torch, diffusers,
+# transformers, kornia, timm) are imported lazily in GPU entrypoints and are
+# intentionally absent so CI runs fast on CPU runners.
+#
+# Regenerate ci.txt (hash-pinned) from this file with:
+#   uv pip compile --generate-hashes --universal --python-version 3.12 requirements/ci.in -o requirements/ci.txt
+Pillow>=13.0.0
+numpy>=2.2.0
+pytest>=8.0.0
