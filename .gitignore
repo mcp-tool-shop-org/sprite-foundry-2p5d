@@ -7,3 +7,4 @@ out/
 *.ply
 _relit_*.png
 .pytest_cache/
+.ruff_cache/

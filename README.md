@@ -1,6 +1,6 @@
 # sprite-foundry-2p5d
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/sprite-foundry-2p5d/badge)](https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/sprite-foundry-2p5d)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/sprite-foundry-2p5d/badge)](https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/sprite-foundry-2p5d) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17695/badge)](https://www.bestpractices.dev/projects/17695)
 
 **The no-mesh 2.5D sprite pipeline.** Turns a single front concept into an 8-direction, 4-layer, engine-relightable 2.5D character — with **no 3D mesh** in the loop. Replaces the retired `trellis-sprite-pipeline`, whose single-image→3D reconstruction destroyed faces and fine detail on anything that wasn't hooded.
 

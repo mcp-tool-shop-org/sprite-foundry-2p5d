@@ -35,5 +35,8 @@ jobs:
       - name: Install CPU test dependencies (hash-pinned)
         run: pip install --require-hashes -r requirements/ci.txt
 
-      - name: Run CPU unit and fuzz-corpus tests
-        run: pytest -q
+      - name: Lint with ruff (fail on warnings)
+        run: ruff check .
+
+      - name: Run CPU unit and fuzz-corpus tests (warnings as errors)
+        run: pytest -q -W error

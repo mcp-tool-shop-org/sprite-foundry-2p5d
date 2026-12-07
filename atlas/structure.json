@@ -17,7 +17,7 @@
           "path": ".github/workflows/atlas.yml"
         },
         {
-          "hash": "418b390774c2e0ce3281df9a09952fe79c656cd8830fbdde4079d9a9ab53f180",
+          "hash": "d1cb3c624318af9170ed1fd8906b0826f1db399fd83bbd5fa89a74af05938fe0",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -313,11 +313,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "6ab37eafc2a6504805c95608fdbfedba3ca33ca9e7c18c179364d49b76e76e49",
+          "hash": "b329ba9d4f2915e7f3b0f93bd7135daa3faf23e5ff8d7a3f8954a223603277ed",
           "path": "requirements/ci.in"
         },
         {
-          "hash": "e09716f8f9aa26e1a2601539fbe65fceccd58bdde576bbc708609186dc8b547a",
+          "hash": "69b6ea7eed7e96450867671ced6841426b3e82bad2d79c0747313ffc527785d0",
           "path": "requirements/ci.txt"
         },
         {
@@ -348,7 +348,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "7c61a2f0cbaa2eccc9b6d4584933de506e4269a3e51b5e0c77a4596546dd94e5",
+          "hash": "79428e9988328468347e098e1b198efe221739b1a8c7c62484c2f97d273aa913",
           "path": ".gitignore"
         },
         {
@@ -360,7 +360,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "68a1ca0aa622d1163a6a925ffeb4b1ee7aa9e3e26cad360b06a7b8ca3ef850af",
+          "hash": "6b6cd49865ce29a41ffc9762d218d00b2bab5369abfe4046ae23d8ae050974e2",
           "path": "README.md"
         },
         {
@@ -383,7 +383,7 @@
               "line": 43
             }
           ],
-          "hash": "1689b773ed442c3b5b0c289dd74f56efb75bdb26290d950e5b6bf9c081a13200",
+          "hash": "8a592dd071c442feec70397eaaf5afe9f125e051fb22b8bf3482c5eacb461f54",
           "importsFiles": [
             "config.py"
           ],
@@ -441,7 +441,7 @@
               "line": 122
             }
           ],
-          "hash": "a6a89a073e15f2ddfcb3bf27e7d71263bc9f854a7c791d78dd1f0d9b646246f9",
+          "hash": "2d62a6494dc53e2a4a342af1cfcf8ffe205ea803fddba4471f79d1087fd4cd08",
           "importOrder": [
             "config.py",
             "build2p5d.py"
@@ -459,6 +459,10 @@
         {
           "hash": "67d217cc8939ac7eae796a0b50342f74b9ea758fdf210932507888ee23e9bbca",
           "path": "roster_townsfolk.json"
+        },
+        {
+          "hash": "dd77dc36761e974dd65fc4721212d586af32cc50de05b507f031042ca6f25fde",
+          "path": "ruff.toml"
         }
       ],
       "globs": [
@@ -646,7 +650,7 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 0,
+      "checksCount": 5,
       "commands": [
         {
           "dir": "",
@@ -660,9 +664,17 @@
           "dir": "",
           "job": "test",
           "programs": [
+            "ruff"
+          ],
+          "step": "Lint with ruff (fail on warnings)"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
             "pytest"
           ],
-          "step": "Run CPU unit and fuzz-corpus tests"
+          "step": "Run CPU unit and fuzz-corpus tests (warnings as errors)"
         }
       ],
       "elsewhere": [],
@@ -712,31 +724,59 @@
       "pushes": false,
       "reach": [
         {
-          "boundary": "tests",
-          "depth": 0,
-          "files": 2
-        },
-        {
           "boundary": "fuzz",
-          "depth": 1,
-          "enters": {
-            "file": "fuzz/fuzz_config_roster.py",
-            "from": "tests/test_fuzz_harnesses.py"
-          },
+          "depth": 0,
           "files": 5
         },
         {
           "boundary": "root",
-          "depth": 1,
-          "enters": {
-            "file": "build2p5d.py",
-            "from": "tests/test_pipeline_unit.py"
-          },
+          "depth": 0,
           "files": 4
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 2
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "job": "test",
+          "matched": true,
+          "path": "build2p5d.py",
+          "runKind": "checks",
+          "via": "ruff"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "config.py",
+          "runKind": "checks",
+          "via": "ruff"
+        },
+        {
+          "directory": true,
+          "job": "test",
+          "matched": true,
+          "path": "fuzz/",
+          "runKind": "checks",
+          "via": "ruff"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "nvs.py",
+          "runKind": "checks",
+          "via": "ruff"
+        },
+        {
+          "job": "test",
+          "matched": true,
+          "path": "pipeline.py",
+          "runKind": "checks",
+          "via": "ruff"
+        },
         {
           "directory": true,
           "job": "test",
@@ -746,7 +786,7 @@
           "via": "pytest"
         }
       ],
-      "runsCount": 1,
+      "runsCount": 6,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -764,7 +804,7 @@
           "files": 2,
           "job": "test",
           "runner": "pytest",
-          "step": "Run CPU unit and fuzz-corpus tests"
+          "step": "Run CPU unit and fuzz-corpus tests (warnings as errors)"
         }
       ],
       "triggers": [
@@ -986,8 +1026,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "199e49c59eb275d886ad26d3a661108369dd6566",
-    "tracked": 59
+    "commit": "b589e02fde69472f1d3f3bc234a79231e8c91013",
+    "tracked": 60
   },
   "landings": [
     {
@@ -1109,6 +1149,17 @@
         }
       ],
       "target": "roster_townsfolk.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "ruff.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "tests/test_pipeline_unit.py",
       "writers": []
     }
   ],
