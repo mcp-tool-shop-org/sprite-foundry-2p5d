@@ -95,8 +95,28 @@
     "files": [
       {
         "commits": 1,
-        "lines": 24,
+        "lines": 1,
+        "path": ".github/CODEOWNERS"
+      },
+      {
+        "commits": 1,
+        "lines": 43,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 2,
+        "lines": 36,
         "path": ".github/workflows/atlas.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 96,
+        "path": ".github/workflows/fuzz.yml"
       },
       {
         "commits": 1,
@@ -109,8 +129,8 @@
         "path": ".gitignore"
       },
       {
-        "commits": 1,
-        "lines": 21,
+        "commits": 2,
+        "lines": 36,
         "path": "CHANGELOG.md"
       },
       {
@@ -129,28 +149,28 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 1,
-        "lines": 57,
+        "commits": 2,
+        "lines": 116,
         "path": "atlas/README.md"
       },
       {
-        "commits": 1,
-        "lines": 10,
+        "commits": 2,
+        "lines": 22,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 1,
-        "lines": 78,
+        "commits": 2,
+        "lines": 347,
         "path": "atlas/page.json"
       },
       {
-        "commits": 1,
-        "lines": 147,
+        "commits": 2,
+        "lines": 265,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 1,
-        "lines": 294,
+        "commits": 2,
+        "lines": 1161,
         "path": "atlas/structure.json"
       },
       {
@@ -164,6 +184,191 @@
         "path": "config.py"
       },
       {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/.gitattributes"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/config_roster/config_override_unicode.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/config_roster/config_override_unset.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/config_roster/config_override_urls.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/config_roster/roster_deep_json.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/config_roster/roster_malformed_json.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/config_roster/roster_resume_empty.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/config_roster/roster_resume_multi.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/config_roster/roster_valid_json.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/framing/dense_random_bytes.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/framing/empty_masks.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/framing/multi_view_disjoint.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/framing/single_pixel_corner.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/framing/tall_rect_foot_anchor.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/framing/threshold_boundary_half.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/framing/wide_rect_foot_anchor.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/layers/alpha_noisy_rgb.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/layers/alpha_pale_grey_bg.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/layers/alpha_solid_black_fg.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/layers/alpha_tiny_1x1.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/layers/ao_flat_depth.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/layers/ao_noisy_depth.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/layers/ao_ramp_half_mask.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/layers/relight_all_eight_dirs.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/layers/relight_single_dir_zero_normal.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/nvs/back_braces.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/nvs/back_left_unicode.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/nvs/control_chars.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/nvs/custom_bad_view.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/nvs/empty_subject_max_seed.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/nvs/front_right_noble.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "fuzz/corpus/nvs/invalid_front_view.seed"
+      },
+      {
+        "commits": 1,
+        "lines": 156,
+        "path": "fuzz/fuzz_common.py"
+      },
+      {
+        "commits": 1,
+        "lines": 153,
+        "path": "fuzz/fuzz_config_roster.py"
+      },
+      {
+        "commits": 1,
+        "lines": 125,
+        "path": "fuzz/fuzz_framing.py"
+      },
+      {
+        "commits": 1,
+        "lines": 156,
+        "path": "fuzz/fuzz_layers.py"
+      },
+      {
+        "commits": 1,
+        "lines": 123,
+        "path": "fuzz/fuzz_nvs.py"
+      },
+      {
         "commits": 2,
         "lines": 124,
         "path": "nvs.py"
@@ -174,14 +379,44 @@
         "path": "pipeline.py"
       },
       {
-        "commits": 1,
-        "lines": 9,
+        "commits": 2,
+        "lines": 21,
         "path": "requirements.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "requirements/ci.in"
+      },
+      {
+        "commits": 1,
+        "lines": 179,
+        "path": "requirements/ci.txt"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "requirements/fuzz.in"
+      },
+      {
+        "commits": 1,
+        "lines": 160,
+        "path": "requirements/fuzz.txt"
       },
       {
         "commits": 1,
         "lines": 18,
         "path": "roster_townsfolk.json"
+      },
+      {
+        "commits": 1,
+        "lines": 249,
+        "path": "tests/test_fuzz_harnesses.py"
+      },
+      {
+        "commits": 1,
+        "lines": 277,
+        "path": "tests/test_pipeline_unit.py"
       }
     ]
   },
@@ -189,9 +424,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-07T17:55:08.878Z",
+  "generatedAt": "2026-12-07T18:17:30.673Z",
   "generatedFrom": {
-    "commit": "9ed9e0514560ba945fff9a709ee53ec98a35cbd6"
+    "commit": "199e49c59eb275d886ad26d3a661108369dd6566"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -203,7 +438,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 16.25,
+    "appliedChangesetLimit": 16,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -212,8 +447,8 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:19:02-05:00",
-    "inScopeFiles": 65,
+    "headDate": "2026-12-07T12:59:06-05:00",
+    "inScopeFiles": 64,
     "pinnedStart": null,
     "priorFloor": "fallen",
     "qualifyingCommits": 5,
@@ -221,7 +456,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:19:02.000Z",
+    "since": "2026-06-10T17:59:06.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

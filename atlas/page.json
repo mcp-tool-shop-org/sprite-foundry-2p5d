@@ -29,129 +29,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 48,
+      "added": 0,
       "assigned": 0,
-      "changed": 3,
+      "changed": 2,
       "moved": 0,
-      "parts": 5,
-      "removed": 0,
+      "parts": 2,
+      "removed": 1,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "fuzz now imports the repository root.",
-        "subjects": [
-          "fuzz",
-          "root"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "tests now imports fuzz.",
-        "subjects": [
-          "tests",
-          "fuzz"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "tests now imports the repository root.",
-        "subjects": [
-          "tests",
-          "root"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI (.github/workflows/ci.yml) is a new door. It starts on a pull request to main except when only **/*.md changes; on a push to main except when only **/*.md changes; or by hand. It runs tests/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "tests/"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Fuzz (.github/workflows/fuzz.yml) is a new door. It starts by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/fuzz.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 6 * * 0`), Sunday at 06:53 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": ".github/workflows/ is now read by tests/test_fuzz_harnesses.py.",
-        "subjects": [
-          ".github/workflows/",
-          "tests/test_fuzz_harnesses.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": ".github/workflows/*.yml is now read by tests/test_fuzz_harnesses.py.",
-        "subjects": [
-          ".github/workflows/*.yml",
-          "tests/test_fuzz_harnesses.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": ".github/workflows/fuzz.yml is now read by tests/test_fuzz_harnesses.py.",
-        "subjects": [
-          ".github/workflows/fuzz.yml",
-          "tests/test_fuzz_harnesses.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 6 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
-        "kind": "part",
-        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
-        "subjects": [
-          "fuzz"
-        ]
-      },
-      {
-        "kind": "part",
-        "sentence": "requirements is a new part, drawn from `requirements/**`.",
-        "subjects": [
-          "requirements"
-        ]
-      },
-      {
-        "kind": "part",
-        "sentence": "tests is a new part, drawn from `tests/**`.",
-        "subjects": [
-          "tests"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "48 files added and 3 changed content, across 5 parts.",
+        "sentence": "Nothing structural changed since 2026-12-07; 1 file removed and 2 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "179528df0ec71c13f12f138dab8bbdd1206fe96c",
-      "generatedAt": "2026-12-05T18:36:55.348Z"
+      "commit": "9ed9e0514560ba945fff9a709ee53ec98a35cbd6",
+      "generatedAt": "2026-12-07T17:55:08.878Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "9ed9e0514560ba945fff9a709ee53ec98a35cbd6",
+  "commit": "199e49c59eb275d886ad26d3a661108369dd6566",
   "defaultBranch": "main",
   "derived": "5 parts, mostly Python (11 files). Work enters through 4 doors; the busiest is CI, which reaches 3 parts.",
   "doors": [
@@ -270,7 +174,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-07T17:55:08.878Z",
+  "generatedAt": "2026-12-07T18:17:30.673Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
     "10 writes and 1 read go to a path their caller passes, not to this repository.",
