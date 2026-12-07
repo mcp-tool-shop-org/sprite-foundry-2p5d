@@ -1,27 +1,14 @@
 # sprite-foundry-2p5d: how it works
 
-Mapped at 2026-12-07 from commit 9ed9e05 by Atlas 1.28.0.
+Mapped at 2026-12-07 from commit 199e49c by Atlas 1.28.0.
 
 ## What this is
 
 5 parts, mostly Python (11 files). Work enters through 4 doors; the busiest is CI, which reaches 3 parts.
 
-## What changed since 2026-12-05 (179528d)
+## What changed since 2026-12-07 (9ed9e05)
 
-- fuzz now imports the repository root.
-- tests now imports fuzz.
-- tests now imports the repository root.
-- CI (.github/workflows/ci.yml) is a new door. It starts on a pull request to main except when only **/*.md changes; on a push to main except when only **/*.md changes; or by hand. It runs tests/.
-- Fuzz (.github/workflows/fuzz.yml) is a new door. It starts by hand. It runs no file this map can see.
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`53 6 * * 0`), Sunday at 06:53 UTC; or by hand. It runs no file this map can see.
-- .github/workflows/ is now read by tests/test_fuzz_harnesses.py.
-- .github/workflows/*.yml is now read by tests/test_fuzz_harnesses.py.
-- .github/workflows/fuzz.yml is now read by tests/test_fuzz_harnesses.py.
-- And 6 more new writers and readers of places.
-- fuzz is a new part, drawn from `fuzz/**`.
-- requirements is a new part, drawn from `requirements/**`.
-- tests is a new part, drawn from `tests/**`.
-- 48 files added and 3 changed content, across 5 parts.
+Nothing structural changed since 2026-12-07; 1 file removed and 2 changed content.
 
 ## What comes in
 
