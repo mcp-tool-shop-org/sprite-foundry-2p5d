@@ -26,14 +26,67 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
         "importsOnly": []
       },
       "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
+      "name": "requirements",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "fuzz",
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
       "name": "root",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 3,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "tests",
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     }
   ],
@@ -42,8 +95,23 @@
     "files": [
       {
         "commits": 1,
+        "lines": 24,
+        "path": ".github/workflows/atlas.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
+      },
+      {
+        "commits": 1,
         "lines": 9,
         "path": ".gitignore"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "CHANGELOG.md"
       },
       {
         "commits": 1,
@@ -54,6 +122,36 @@
         "commits": 1,
         "lines": 59,
         "path": "README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "SECURITY.md"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": "atlas/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "atlas/boundaries.yaml"
+      },
+      {
+        "commits": 1,
+        "lines": 78,
+        "path": "atlas/page.json"
+      },
+      {
+        "commits": 1,
+        "lines": 147,
+        "path": "atlas/statistics.json"
+      },
+      {
+        "commits": 1,
+        "lines": 294,
+        "path": "atlas/structure.json"
       },
       {
         "commits": 2,
@@ -89,11 +187,11 @@
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions"
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-05T18:36:55.348Z",
+  "generatedAt": "2026-12-07T17:55:08.878Z",
   "generatedFrom": {
-    "commit": "179528df0ec71c13f12f138dab8bbdd1206fe96c"
+    "commit": "9ed9e0514560ba945fff9a709ee53ec98a35cbd6"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -105,7 +203,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 4.25,
+    "appliedChangesetLimit": 16.25,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -114,16 +212,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-06-23T10:04:44-04:00",
-    "inScopeFiles": 17,
+    "headDate": "2026-12-07T09:19:02-05:00",
+    "inScopeFiles": 65,
     "pinnedStart": null,
-    "priorFloor": null,
-    "qualifyingCommits": 2,
+    "priorFloor": "fallen",
+    "qualifyingCommits": 5,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2025-12-25T14:04:44.000Z",
+    "since": "2026-06-10T14:19:02.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
