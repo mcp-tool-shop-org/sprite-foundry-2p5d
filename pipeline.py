@@ -29,10 +29,13 @@ def _free():
         pass
 
 
-def nvs_one(concept: Path, subject: str, nvs_dir: Path):
+def nvs_one(concept: Path, subject: str, nvs_dir: Path, *, keep_models: bool = False):
     """Shell the NVS step under ComfyUI's embedded python (ComfyUI must be live)."""
-    subprocess.run([COMFY_PY, str(HERE / "nvs.py"), "--image", str(concept),
-                    "--out", str(nvs_dir), "--subject", subject], check=True)
+    args = [COMFY_PY, str(HERE / "nvs.py"), "--image", str(concept),
+            "--out", str(nvs_dir), "--subject", subject]
+    if keep_models:
+        args.append("--keep-models")
+    subprocess.run(args, check=True)
 
 
 def run_roster(roster: list, out: Path):
@@ -40,12 +43,15 @@ def run_roster(roster: list, out: Path):
     nvs_root = out / "_nvs"
     # Phase 1 — NVS (ComfyUI / Qwen-Edit). RESUMABLE: skip chars whose 8 views already exist.
     print(f"== Phase 1: NVS for {len(roster)} characters ==")
+    # Only the first pending character needs the initial VRAM cleanup.
+    nvs_started = False
     for c in roster:
         nvs_dir = nvs_root / c["slug"]
         if all((nvs_dir / f"{d}.png").exists() for d in DIRECTIONS):
             print(f"-- NVS {c['slug']}: complete, skip --"); continue
         print(f"-- NVS {c['slug']} --")
-        nvs_one(Path(c["concept"]), c["subject"], nvs_dir)
+        nvs_one(Path(c["concept"]), c["subject"], nvs_dir, keep_models=nvs_started)
+        nvs_started = True
     # Phase 2 — RESUMABLE: skip chars whose pack manifest exists; skip the model load if none remain.
     todo = [c for c in roster if not (out / "assets" / c["slug"] / "manifest.json").exists()]
     if not todo:

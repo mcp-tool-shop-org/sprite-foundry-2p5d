@@ -89,11 +89,14 @@ def _submit(graph: dict, dst: Path) -> Path:
     raise RuntimeError("timed out")
 
 
-def synthesize(image: Path, out: Path, subject: str, steps: int = 20, cfg: float = 3.0, seed: int = 770700) -> dict:
+def synthesize(image: Path, out: Path, subject: str, steps: int = 20, cfg: float = 3.0, seed: int = 770700,
+               *, keep_models: bool = False) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     Image.open(image).convert("RGB").save(out / "front.png")          # front = the concept itself
     staged = Path(COMFY_INPUT_DIR) / f"nvs_src_{image.stem}.png"
-    shutil.copy(image, staged); _free()
+    shutil.copy(image, staged)
+    if not keep_models:
+        _free()
     receipt = {"src": image.name, "subject": subject, "views": ["front"]}
     s = seed
     for v in NVS_VIEWS:
@@ -113,8 +116,10 @@ def main():
     ap.add_argument("--steps", type=int, default=20)
     ap.add_argument("--cfg", type=float, default=3.0)
     ap.add_argument("--seed", type=int, default=770700)
+    ap.add_argument("--keep-models", action="store_true",
+                    help="Reuse the previous character's ComfyUI models during a roster run")
     a = ap.parse_args()
-    synthesize(a.image, a.out, a.subject, steps=a.steps, cfg=a.cfg, seed=a.seed)
+    synthesize(a.image, a.out, a.subject, steps=a.steps, cfg=a.cfg, seed=a.seed, keep_models=a.keep_models)
     print(f"DONE 8 directional views -> {a.out}")
 
 
