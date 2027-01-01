@@ -14,7 +14,7 @@ front concept (Qwen-Image + house LoRA)
   ├─ nvs.py        Qwen-Image-Edit-2511 → 8 directional 2D views (identity held, faces survive)
   │
   └─ build2p5d.py  per view, from the 2D sprite alone:
-        BiRefNet         → alpha matte
+        Pale-grey threshold or reviewed BiRefNet → alpha matte
         Marigold-IID     → DE-LIT albedo + roughness   (strips baked shading; engine lights it)
         Marigold-normals → real surface normals         (folds, volume — true 2.5D)
         Depth-Anything-V2-Base → depth
@@ -45,6 +45,14 @@ TRELLIS2_PY pipeline.py --roster roster.json --out out/
 ```
 
 Steps can also run standalone: `COMFY_PY nvs.py …` then `TRELLIS2_PY build2p5d.py --views <dir> --slug <s> --out <pack>`.
+
+## Alpha matte and model review
+
+Both the standalone build and the roster use the pale-grey background threshold until the selected BiRefNet repository has a reviewed commit in `config.REVIEWED_BIREFNET_REVISIONS`. The threshold can lose fine edges or pale foreground details. Compare the resulting alpha and relit preview before replacing an existing pack.
+
+To enable BiRefNet, have the owner review the model configuration, custom Python and safetensors at one exact Hub commit. Record the repository ID and its full 40-character lowercase commit SHA in the mapping through a reviewed change. Both code and weights use that revision. Setting `BIREFNET` alone cannot approve a repository. A local directory matching the ID also disables that load.
+
+Roster resume keeps existing manifests. To compare a new matte against an existing pack, use the standalone build with the saved views and a fresh output directory.
 
 ## Licensing (all commercial-usable)
 

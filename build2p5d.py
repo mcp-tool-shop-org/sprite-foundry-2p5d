@@ -13,7 +13,7 @@ depth + manifest (schema 2.0.0). Plus a relit QA turnaround.
     <TRELLIS2_PY> build2p5d.py --views <nvs_dir> --slug noble --out <pack_dir>
 """
 from __future__ import annotations
-import argparse, hashlib, json, os, sys
+import argparse, hashlib, json, os, re, sys
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault("HF_HOME", os.environ.get("HF_HOME", "E:/AI-Models/hf-cache"))
@@ -21,6 +21,7 @@ import numpy as np
 from PIL import Image, ImageFilter, ImageDraw
 from config import (DIRECTIONS, TILE, SCHEMA_VERSION, LAYERS,
                     MARIGOLD_NORMALS, MARIGOLD_IID, DEPTH_ANYTHING, BIREFNET)
+from config import REVIEWED_BIREFNET_REVISIONS
 
 ENGINE_NOTES = {
     "godot": "albedo + normal via CanvasTexture; mask.r=AO -> ambient, mask.g=roughness -> specular; depth=parallax",
@@ -29,17 +30,34 @@ ENGINE_NOTES = {
 }
 
 
+def _load_birefnet():
+    """Allow custom model code only for a reviewed Hub repository and commit."""
+    revision = REVIEWED_BIREFNET_REVISIONS.get(BIREFNET, "")
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        print("  (No reviewed BiRefNet revision. Using pale-bg threshold alpha.)", flush=True)
+        return None
+    # A local directory of the same name would bypass Hub revision selection.
+    if Path(BIREFNET).exists():
+        print("  (Local BiRefNet path shadows the reviewed model. Using pale-bg threshold alpha.)", flush=True)
+        return None
+    from transformers import AutoModelForImageSegmentation
+    return AutoModelForImageSegmentation.from_pretrained(
+        BIREFNET, revision=revision, code_revision=revision,
+        trust_remote_code=True, use_safetensors=True,
+    )
+
+
 def load_models():
     import torch
-    from transformers import pipeline as hf_pipeline, AutoModelForImageSegmentation
+    from transformers import pipeline as hf_pipeline
     from diffusers import MarigoldNormalsPipeline, MarigoldIntrinsicsPipeline
     m = {}
     m["depth"] = hf_pipeline("depth-estimation", model=DEPTH_ANYTHING, device=0)
     m["normals"] = MarigoldNormalsPipeline.from_pretrained(MARIGOLD_NORMALS, torch_dtype=torch.float16).to("cuda")
     m["iid"] = MarigoldIntrinsicsPipeline.from_pretrained(MARIGOLD_IID, torch_dtype=torch.float16).to("cuda")
     try:
-        bm = AutoModelForImageSegmentation.from_pretrained(BIREFNET, trust_remote_code=True).to("cuda").eval().half()
-        m["birefnet"] = bm
+        bm = _load_birefnet()
+        m["birefnet"] = bm.to("cuda").eval().half() if bm is not None else None
     except Exception as e:
         print(f"  (BiRefNet unavailable: {e}; using pale-bg threshold alpha)", flush=True)
         m["birefnet"] = None
@@ -139,10 +157,11 @@ def process_and_assemble(views_dir: Path, slug: str, out: Path):
         for layer in LAYERS:
             files[f"{layer}/{d}.png"] = _sha(asset / layer / f"{d}.png")
 
+    matte = "BiRefNet" if models.get("birefnet") is not None else "pale-bg threshold"
     manifest = {"schema_version": SCHEMA_VERSION, "slug": slug, "name": slug.replace("-", " ").title(),
                 "tileSize": TILE, "directions": list(per.keys()), "pivot": [0.5, 1.0], "layers": LAYERS,
                 "maskChannels": {"r": "ao", "g": "roughness", "b": "emissive"}, "maskStatus": "real",
-                "pipeline": "no-mesh-2p5d (Qwen-Edit NVS + Marigold-IID/normals + DepthAnythingV2 + BiRefNet)",
+                "pipeline": f"no-mesh-2p5d (Qwen-Edit NVS + Marigold-IID/normals + DepthAnythingV2 + {matte})",
                 "license": "commercial-OK", "engineNotes": ENGINE_NOTES, "files": files}
     (asset / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"  pack -> {asset} ({len(files)} files)")

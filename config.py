@@ -38,6 +38,9 @@ MARIGOLD_NORMALS = os.environ.get("MARIGOLD_NORMALS", "prs-eth/marigold-normals-
 MARIGOLD_IID = os.environ.get("MARIGOLD_IID", "prs-eth/marigold-iid-appearance-v1-1")  # albedo + roughness + metallicity
 DEPTH_ANYTHING = os.environ.get("DEPTH_ANYTHING", "depth-anything/Depth-Anything-V2-Base-hf")  # Base = Apache; NOT Large (NC)
 BIREFNET = os.environ.get("BIREFNET", "ZhengPeng7/BiRefNet")  # MIT matte for the alpha cut
+# Each entry needs a source review of that repository's custom Python at the
+# exact commit. An environment override can select a model but cannot approve it.
+REVIEWED_BIREFNET_REVISIONS: dict[str, str] = {}
 
 # --- contract -------------------------------------------------------------
 DIRECTIONS = ["front", "front_left", "left", "back_left", "back", "back_right", "right", "front_right"]

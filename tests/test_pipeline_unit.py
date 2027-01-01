@@ -15,6 +15,7 @@ import subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
@@ -96,6 +97,46 @@ class TestNvs:
                 if isinstance(val, list) and len(val) == 2 and isinstance(val[0], str):
                     assert val[0] in graph
         assert json.loads(json.dumps(graph, allow_nan=False)) == graph
+
+
+class TestBiRefNetReview:
+    @pytest.fixture
+    def loader(self, monkeypatch, tmp_path):
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setattr(build2p5d, "BIREFNET", "fixture/matte")
+        monkeypatch.setattr(build2p5d, "REVIEWED_BIREFNET_REVISIONS", {})
+        loader = Mock()
+        module = SimpleNamespace(AutoModelForImageSegmentation=SimpleNamespace(from_pretrained=loader))
+        monkeypatch.setitem(sys.modules, "transformers", module)
+        return loader
+
+    @pytest.mark.parametrize("revision", ["", "main", "v1", "123abcd", "z" * 40])
+    def test_missing_or_moving_revision_uses_threshold(self, loader, revision, capsys):
+        if revision:
+            build2p5d.REVIEWED_BIREFNET_REVISIONS["fixture/matte"] = revision
+        assert build2p5d._load_birefnet() is None
+        loader.assert_not_called()
+        assert "threshold alpha" in capsys.readouterr().out
+
+    def test_review_is_bound_to_the_selected_repository(self, loader):
+        build2p5d.REVIEWED_BIREFNET_REVISIONS["fixture/other"] = "a" * 40
+        assert build2p5d._load_birefnet() is None
+        loader.assert_not_called()
+
+    def test_local_directory_cannot_replace_reviewed_revision(self, loader):
+        build2p5d.REVIEWED_BIREFNET_REVISIONS["fixture/matte"] = "a" * 40
+        Path("fixture/matte").mkdir(parents=True)
+        assert build2p5d._load_birefnet() is None
+        loader.assert_not_called()
+
+    def test_code_and_weights_share_the_reviewed_revision(self, loader):
+        revision = "a" * 40
+        build2p5d.REVIEWED_BIREFNET_REVISIONS["fixture/matte"] = revision
+        assert build2p5d._load_birefnet() is loader.return_value
+        loader.assert_called_once_with(
+            "fixture/matte", revision=revision, code_revision=revision,
+            trust_remote_code=True, use_safetensors=True,
+        )
 
 
 class TestBuild2p5d:
@@ -193,7 +234,7 @@ class TestPipeline:
         pipeline.run_roster([{"slug": slug, "concept": "unused.png", "subject": "coat"}], out)
         assert manifest_path.is_file()
 
-    def test_build_with_models_assembles_4layer_pack_and_manifest(self, tmp_path):
+    def test_build_with_models_assembles_4layer_pack_and_manifest(self, tmp_path, monkeypatch):
         views_dir = tmp_path / "_nvs" / "test-hero"
         views_dir.mkdir(parents=True)
         for idx, d in enumerate(config.DIRECTIONS):
@@ -235,6 +276,13 @@ class TestPipeline:
             "normals": _fake_normals,
             "iid": _FakeIID(),
         }
+
+        # Standalone assembly must report the matte actually used.
+        monkeypatch.setattr(build2p5d, "load_models", lambda: models)
+        standalone = build2p5d.process_and_assemble(views_dir, "test-hero", tmp_path / "standalone")
+        standalone_manifest = json.loads((standalone / "manifest.json").read_text(encoding="utf-8"))
+        assert "pale-bg threshold" in standalone_manifest["pipeline"]
+        assert "BiRefNet" not in standalone_manifest["pipeline"]
 
         out = tmp_path / "pack_out"
         pipeline._build_with_models(build2p5d, models, views_dir, "test-hero", out)
