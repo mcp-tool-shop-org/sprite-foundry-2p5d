@@ -221,7 +221,45 @@ class TestPipeline:
             assert set(entry.keys()) == {"slug", "concept", "subject"}
             assert all(isinstance(v, str) and v.strip() for v in entry.values())
 
-    def test_run_roster_resumable_skips_complete_entries(self, tmp_path):
+    def test_roster_reuses_nvs_models_between_pending_characters(self, tmp_path, monkeypatch):
+        out = tmp_path / "out"
+        staged = tmp_path / "inputs"
+        staged.mkdir()
+        concept = tmp_path / "concept.png"
+        Image.new("RGB", (2, 2)).save(concept)
+        roster = [{"slug": slug, "concept": str(concept), "subject": "coat"}
+                  for slug in ("ready", "first", "second", "third")]
+        ready = out / "_nvs" / "ready"
+        ready.mkdir(parents=True)
+        for direction in config.DIRECTIONS:
+            (ready / f"{direction}.png").touch()
+        events = []
+
+        def run_nvs(args, *, check):
+            assert check
+            assert args[:2] == [pipeline.COMFY_PY, str(pipeline.HERE / "nvs.py")]
+            with monkeypatch.context() as cli:
+                cli.setattr(sys, "argv", args[1:])
+                nvs.main()
+
+        def submit(_graph, dst):
+            if dst.stem == config.NVS_VIEWS[0]:
+                events.append(dst.parent.name)
+
+        monkeypatch.setattr(pipeline.subprocess, "run", run_nvs)
+        monkeypatch.setattr(nvs, "COMFY_INPUT_DIR", staged)
+        monkeypatch.setattr(nvs, "_free", lambda: events.append("initial cleanup"))
+        monkeypatch.setattr(nvs, "_submit", submit)
+        monkeypatch.setattr(pipeline, "_free", lambda: events.append("phase 2 cleanup"))
+        monkeypatch.setattr(build2p5d, "load_models", lambda: events.append("load estimators"))
+        monkeypatch.setattr(pipeline, "_build_with_models", lambda *_args: None)
+        pipeline.run_roster(roster, out)
+        assert events == ["initial cleanup", "first", "second", "third", "phase 2 cleanup", "load estimators"]
+
+    def test_run_roster_resumable_skips_complete_entries(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(pipeline, "_free", lambda: pytest.fail("unexpected cleanup on resume"))
+        monkeypatch.setattr(pipeline, "nvs_one", lambda *_args, **_kwargs: pytest.fail("unexpected NVS"))
+        monkeypatch.setattr(build2p5d, "load_models", lambda: pytest.fail("unexpected estimator load"))
         out = tmp_path / "out"
         slug = "noble"
         nvs_dir = out / "_nvs" / slug
