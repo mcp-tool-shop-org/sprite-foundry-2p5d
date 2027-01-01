@@ -15,7 +15,7 @@ from __future__ import annotations
 import argparse, json, os, subprocess, sys, urllib.request
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from config import COMFY_PY, COMFY_URL, DIRECTIONS
+from config import COMFY_PY, COMFY_URL, DIRECTIONS, validate_slug
 
 HERE = Path(__file__).parent
 
@@ -36,6 +36,16 @@ def nvs_one(concept: Path, subject: str, nvs_dir: Path):
 
 
 def run_roster(roster: list, out: Path):
+    # Validate the entire roster before creating output or starting any work.
+    if not isinstance(roster, list):
+        raise ValueError("roster must be a list of characters")
+    for index, character in enumerate(roster):
+        if not isinstance(character, dict):
+            raise ValueError(f"roster entry {index} must be an object")
+        try:
+            validate_slug(character.get("slug"))
+        except ValueError as exc:
+            raise ValueError(f"roster entry {index}: {exc}") from exc
     out.mkdir(parents=True, exist_ok=True)
     nvs_root = out / "_nvs"
     # Phase 1 — NVS (ComfyUI / Qwen-Edit). RESUMABLE: skip chars whose 8 views already exist.
@@ -66,6 +76,7 @@ def _build_with_models(build2p5d, models, views_dir, slug, out):
     import numpy as np
     from PIL import Image
     from config import DIRECTIONS, LAYERS, TILE, SCHEMA_VERSION
+    slug = validate_slug(slug)
     asset = out / "assets" / slug
     for l in LAYERS:
         (asset / l).mkdir(parents=True, exist_ok=True)
@@ -111,7 +122,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--roster", type=Path)
     ap.add_argument("--concept", type=Path)
-    ap.add_argument("--slug")
+    ap.add_argument("--slug", type=validate_slug, help="asset name using letters, digits, _ or -")
     ap.add_argument("--subject")
     ap.add_argument("--out", required=True, type=Path)
     a = ap.parse_args()

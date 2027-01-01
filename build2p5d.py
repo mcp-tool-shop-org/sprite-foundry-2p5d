@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault("HF_HOME", os.environ.get("HF_HOME", "E:/AI-Models/hf-cache"))
 import numpy as np
 from PIL import Image, ImageFilter, ImageDraw
-from config import (DIRECTIONS, TILE, SCHEMA_VERSION, LAYERS,
+from config import (DIRECTIONS, TILE, SCHEMA_VERSION, LAYERS, validate_slug,
                     MARIGOLD_NORMALS, MARIGOLD_IID, DEPTH_ANYTHING, BIREFNET)
 
 ENGINE_NOTES = {
@@ -97,6 +97,7 @@ def _sha(p):
 
 
 def process_and_assemble(views_dir: Path, slug: str, out: Path):
+    slug = validate_slug(slug)
     models = load_models()
     asset = out / "assets" / slug
     for l in LAYERS:
@@ -178,7 +179,7 @@ def relight_qa(asset: Path, out_png: Path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--views", required=True, type=Path, help="dir with the 8 directional PNGs")
-    ap.add_argument("--slug", required=True)
+    ap.add_argument("--slug", required=True, type=validate_slug, help="asset name using letters, digits, _ or -")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--no-qa", action="store_true")
     a = ap.parse_args()

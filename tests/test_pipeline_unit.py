@@ -30,6 +30,48 @@ import nvs
 import pipeline
 
 
+class TestAssetSlugs:
+    @pytest.mark.parametrize("name", ["noble", "stable-hand", "Guard_02", "char-3"])
+    def test_preserves_portable_names(self, name):
+        assert config.validate_slug(name) == name
+
+    @pytest.mark.parametrize("name", [
+        None, 3, "", "two words", ".", "..", "a/b", r"a\b", "a:b", "a.", "NUL", "Com1", "lpt4",
+    ])
+    def test_rejects_nonportable_names(self, name):
+        with pytest.raises(ValueError, match="slug"):
+            config.validate_slug(name)
+
+    def test_invalid_late_entry_stops_roster_before_work(self, tmp_path, monkeypatch):
+        out = tmp_path / "packs"
+        monkeypatch.setattr(pipeline, "nvs_one", lambda *_a, **_kw: pytest.fail("unexpected NVS"))
+        roster = [{"slug": "guard", "subject": "coat", "concept": "unused.png"}, {"slug": "bad name"}]
+        with pytest.raises(ValueError, match="entry 1: slug"):
+            pipeline.run_roster(roster, out)
+        assert not out.exists()
+
+    def test_assembly_rejects_invalid_name_before_loading_models(self, tmp_path, monkeypatch):
+        out = tmp_path / "packs"
+        monkeypatch.setattr(build2p5d, "load_models", lambda: pytest.fail("unexpected model load"))
+        with pytest.raises(ValueError, match="slug"):
+            build2p5d.process_and_assemble(tmp_path, "bad name", out)
+        with pytest.raises(ValueError, match="slug"):
+            pipeline._build_with_models(build2p5d, {}, tmp_path, "bad name", out)
+        assert not out.exists()
+
+    @pytest.mark.parametrize(("entry", "args"), [
+        (pipeline.main, ["--concept", "unused.png", "--subject", "coat"]),
+        (build2p5d.main, ["--views", "views"]),
+    ])
+    def test_cli_rejects_invalid_name(self, entry, args, monkeypatch, tmp_path):
+        out = tmp_path / "packs"
+        monkeypatch.setattr(sys, "argv", ["sprite", *args, "--slug", "bad name", "--out", str(out)])
+        with pytest.raises(SystemExit) as exc:
+            entry()
+        assert exc.value.code == 2
+        assert not out.exists()
+
+
 class TestConfig:
     def test_contract_constants(self):
         assert len(config.DIRECTIONS) == 8

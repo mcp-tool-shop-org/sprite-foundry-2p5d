@@ -13,6 +13,7 @@ CC-BY-NC — never use Large), BiRefNet (MIT). NO InsightFace / IP-Adapter / FLU
 IC-Light (all non-commercial) and NO lossy single-image 3D mesh.
 """
 import os
+import re
 
 # --- runtimes -------------------------------------------------------------
 # build2p5d (diffusers estimators) runs under the trellis2 venv torch; nvs runs under
@@ -46,3 +47,12 @@ NVS_VIEWS = ["front_right", "right", "back_right", "back", "back_left", "left", 
 TILE = 512
 SCHEMA_VERSION = "2.0.0"
 LAYERS = ["albedo", "normal", "mask", "depth"]  # mask = R:AO G:roughness B:emissive
+
+
+def validate_slug(slug: object) -> str:
+    """Return a portable, single-component asset name without rewriting it."""
+    if not isinstance(slug, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", slug):
+        raise ValueError("slug must contain only ASCII letters, digits, underscores or hyphens")
+    if re.fullmatch(r"CON|PRN|AUX|NUL|(?:COM|LPT)[0-9]", slug.upper()):
+        raise ValueError("slug cannot be a reserved device name")
+    return slug
